@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: theme('colors.surface.base');
+  color: theme('colors.ink.DEFAULT');
+}
+
+/* Consistent keyboard focus across all interactive elements. Mouse clicks
+   stay ring-free (:focus-visible), keyboard navigation gets a clear cobalt ring. */
+:focus-visible {
+  outline: 2px solid theme('colors.cobalt.DEFAULT');
+  outline-offset: 2px;
+}
+
+/* Respect users who request reduced motion: drop non-essential animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface-panel border border-surface-line rounded-xl shadow-panel;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-cobalt text-white hover:bg-cobalt-hover;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface-inset text-ink border border-surface-line hover:bg-surface-base;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-muted hover:text-ink hover:bg-surface-inset;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-md bg-surface-inset px-2 py-0.5 text-[11px] font-mono uppercase tracking-wide text-ink-muted border border-surface-line;
+  }
+
+  .label-mono {
+    @apply font-mono text-[11px] uppercase tracking-widest text-ink-faint;
+  }
+}
+
+/* Range slider styling */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: theme('colors.surface.line');
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: theme('colors.cobalt.DEFAULT');
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(12, 14, 18, 0.25);
+  cursor: pointer;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: theme('colors.cobalt.DEFAULT');
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}
